@@ -1,0 +1,1 @@
+{"name":"nightlight-atelier","private":true,"type":"module","scripts":{"dev":"node dev.mjs","test":"node --test tests/*.mjs studio/*.test.mjs","build":"node build.mjs","deploy":"npx wrangler deploy"}}
