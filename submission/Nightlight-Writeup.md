@@ -100,4 +100,4 @@ In my [five-minute supporter study](https://pet.aivet.work/study/index.html), vo
 
 [Working app](https://pet.aivet.work/) · [Reproducible notebook](https://www.kaggle.com/code/nagarajan21/nightlight-atelier-mobile-ensemble) · [Source and tests](https://github.com/TinyAnts/nightlight-atelier)
 
-[Original core walkthrough (2:36)](https://youtu.be/3Xf_bGlf7y0)
+[Updated walkthrough (2:53)](https://youtu.be/OV2GBYwnBGI) · [Original core walkthrough (2:36)](https://youtu.be/3Xf_bGlf7y0)
