@@ -2,7 +2,7 @@
 
 **Until they find home, let them find you.** Sponsor a night of care. Keep a portrait. A working fundraising demo for [PetFinder.my AI Fur Good](https://www.kaggle.com/competitions/petfinder-ai-fur-good/overview), built by Raj.
 
-[Open the app](https://pet.aivet.work/) · [Read the writeup](submission/Nightlight-Writeup.md) · [Run the Kaggle notebook](https://www.kaggle.com/code/nagarajan21/nightlight-atelier-mobile-ensemble) · [View the four flowcharts](submission/art/Nightlight-Flowcharts.pdf)
+[Open the app](https://pet.aivet.work/) · [Final 2:53 walkthrough](https://youtu.be/nrNM-InedIE) · [Read the writeup](submission/Nightlight-Writeup.md) · [Run the Kaggle notebook](https://www.kaggle.com/code/nagarajan21/nightlight-atelier-mobile-ensemble) · [View the four flowcharts](submission/art/Nightlight-Flowcharts.pdf)
 
 ![Nightlight Atelier with Kiko and a rescue cat](submission/art/Nightlight-Cover.png)
 
