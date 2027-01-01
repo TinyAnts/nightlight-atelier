@@ -1,0 +1,3 @@
+arm,enrolled,completed,positive_intent,mean_intended_gift_rm,mean_confidence_1_5,fee_understood,simulation_understood,calendar_alone,calendar_help,calendar_skipped,receipt_alone,receipt_help,receipt_skipped,portrait_alone,portrait_help,portrait_skipped,format_digital,format_print,format_framed,format_none
+care_only,12,12,12,15.83,3.17,8,12,8,3,1,11,1,0,10,2,0,2,3,7,0
+care_and_portrait,13,13,13,16.92,4.77,10,12,7,3,3,9,3,1,11,2,0,1,5,7,0

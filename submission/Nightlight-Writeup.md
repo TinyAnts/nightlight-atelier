@@ -90,7 +90,7 @@ The table assumes the operator contributes their time and image tools. If ten po
 
 ## Would the portrait make a difference?
 
-I’ve opened a [five-minute supporter study](https://pet.aivet.work/study/index.html) for volunteers. The same fictional dog and prices are shown to randomly assigned groups, with or without a portrait offer. I’ll compare hypothetical gift choices and self-reported task completion. [Live results](https://pet.aivet.work/study/index.html#results) are reported in aggregate. At launch there were no participants, so I can’t claim a fundraising benefit. In a later pilot I’d also measure actual settled gifts and preparation time. If the portraits leave less money for care, I’d change the offer.
+In my [five-minute supporter study](https://pet.aivet.work/study/index.html), volunteers see the same fictional dog and price, randomly assigned with or without a portrait offer. On 1 January, 25 friends had completed it (12 care-only, 13 portrait). Mean hypothetical gifts were RM15.83 and RM16.92; confidence ratings were 3.17/5 and 4.77/5, respectively. All considered giving. Twenty-two preferred a print or frame. Only 15 completed the calendar alone and 18 understood fees, so I’d simplify those steps. [Interim results](https://pet.aivet.work/study/index.html#results) are exploratory: a small voluntary convenience sample, self-reported tasks, no verified payments or generalizable fundraising effect. I’d next test settled gifts and preparation costs.
 
 ## How the app fits together
 
