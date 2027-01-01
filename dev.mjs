@@ -8,7 +8,7 @@ export const DB={prepare(txt){const stmt=()=>sql.prepare(txt);let args=[];return
 if(process.argv[1]===import.meta.filename){
 const server=http.createServer(async(req,res)=>{
 try{
- const url=new URL(req.url,'http://'+req.headers.host),file=url.pathname==='/'?'/index.html':url.pathname
+ const url=new URL(req.url,'http://'+req.headers.host),file=url.pathname.endsWith('/')?url.pathname+'index.html':url.pathname
  if(file.startsWith('/api/')){
   const parts=[];for await(const chunk of req)parts.push(chunk)
   const headers=new Headers(req.headers);headers.delete('origin')

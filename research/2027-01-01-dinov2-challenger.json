@@ -1,0 +1,19 @@
+{
+  "notebook": "https://www.kaggle.com/code/nagarajan21/nightlight-atelier-dinov2-multimodal-challenger?scriptVersionId=391425551",
+  "run_status": "successful",
+  "runtime_seconds": 1371.7,
+  "records": 11565,
+  "rescuer_groups": 4305,
+  "positive": 5632,
+  "extracted_first_listing_photos": 14652,
+  "image_coverage": 0.979680061340332,
+  "models": {
+    "age_species": {"auc": 0.6341093111956622, "brier": 0.23589382432623576, "log_loss": 0.6644179631752121, "featured_share": 0.594167756443925},
+    "edge_blend": {"auc": 0.6647343159839803, "brier": 0.22921539681264316, "log_loss": 0.650357116611831, "featured_share": 0.6557470738098278},
+    "word_tfidf": {"auc": 0.5908137734531818, "brier": 0.24362417523016602, "log_loss": 0.6802955975619581, "featured_share": 0.5776232676749271},
+    "char_tfidf": {"auc": 0.5988872667131453, "brier": 0.2423799807801514, "log_loss": 0.6776949288969943, "featured_share": 0.594068298182847},
+    "frozen_image": {"auc": 0.669172862351179, "brier": 0.23607742279582705, "log_loss": 0.6738233367646846, "featured_share": 0.6689109850272483},
+    "challenger": {"auc": 0.694325103930443, "brier": 0.22150590462810807, "log_loss": 0.6336148732063843, "featured_share": 0.6966845403263663}
+  },
+  "status": "research-only; no promotion or deployment"
+}

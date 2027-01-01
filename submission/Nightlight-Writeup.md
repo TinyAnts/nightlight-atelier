@@ -8,8 +8,6 @@ Growing up in India, I saw how many dogs live on the streets or wait in shelters
 
 That’s why I built [Nightlight Atelier](https://pet.aivet.work/). In the demo, RM5 covers Thursday on Kiko’s calendar. RM20 takes him through Sunday. If you finish his week, you get a digital painting of him to keep. Months later, Kiko could still be on your wall.
 
-Eight pets, one spotlight. Whose face should appear first?
-
 ![Kiko’s calendar on desktop and mobile with four nights selected](https://raw.githubusercontent.com/TinyAnts/nightlight-atelier/8f53562a47922a30c38e11a959b6656d43ea422f/submission/art/Screen-2.png)
 
 ## Try the working demo
@@ -48,7 +46,7 @@ I compared five complementary methods: CatBoost learns categorical interactions,
 
 ![Validation and spotlight rankings for two ages of the same dog](https://raw.githubusercontent.com/TinyAnts/nightlight-atelier/8f53562a47922a30c38e11a959b6656d43ea422f/submission/art/03-Spotlight-Model.png)
 
-To test who would get seen, I featured one in five pets from each held-out group. I kept a quarter of those spots open to pets chosen at random. The table averages 100 draws per fold. The final column asks what share of featured pets had no recorded adoption by day 30.
+To test who would get seen, I featured one in five pets from each held-out group. I kept a quarter of those spots open to pets chosen at random. Across 100 draws per fold, the final column measures featured pets with no recorded adoption by day 30.
 
 | Method | ROC AUC | Brier score | Featured share |
 |---|---:|---:|---:|
@@ -59,7 +57,7 @@ To test who would get seen, I featured one in five pets from each held-out group
 
 With the blend, 65.57% of featured pets had no recorded adoption by day 30, up 6.15 percentage points from the age-and-species baseline. CatBoost alone came close. Across all test profiles, the model underestimated that 30-day rate for dogs by about half a percentage point and overestimated it for cats by about one point.
 
-I didn’t want a lower score to bury a pet. Every fourth hour, the app rotates the spotlight among open profiles. You can always browse every pet. I haven’t measured donation or adoption uplift. A [text challenger](https://www.kaggle.com/code/nagarajan21/nightlight-atelier-text-challenger-benchmark) reached AUC 0.6685. An [expanded structured ensemble](https://www.kaggle.com/code/nagarajan21/nightlight-atelier-structured-challenger) using recorded breed, care and media fields reached AUC 0.6934 (Brier 0.2209; 70.25% featured). These research-only models need additional inputs, fairness and serving review; the portable champion remains deployed.
+I didn’t want a lower score to bury a pet. Every fourth hour, the app rotates the spotlight among open profiles. You can always browse every pet. I haven’t measured donation or adoption uplift. I tested [text](https://www.kaggle.com/code/nagarajan21/nightlight-atelier-text-challenger-benchmark), [richer structured fields](https://www.kaggle.com/code/nagarajan21/nightlight-atelier-structured-challenger) and [DINOv2](https://www.kaggle.com/code/nagarajan21/nightlight-atelier-dinov2-multimodal-challenger?scriptVersionId=391425551), a self-supervised vision transformer. AUC reached 0.6685, 0.6934 and 0.6943 respectively. Structured inputs yield better Brier (0.2209) and featured share (70.25%) than the vision/text blend (0.2215; 69.67%). [Full comparison](https://pet.aivet.work/research/). Both remain research-only; new inputs require fairness and serving review.
 
 ## Where does the RM20 go?
 

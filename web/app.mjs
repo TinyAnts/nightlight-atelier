@@ -1,7 +1,7 @@
-import {renderJourney,renderGiftPanel,saveCertificate,shareCertificate} from './journey.mjs?v=gallery9'
-import {sponsorship,sponsorshipLink,sponsorshipAction,sponsorshipSubmit} from './sponsorship.mjs?v=gallery9'
-import {setupLocale} from './locale.mjs?v=gallery9'
-import {collection as art,seeds,predict,promptFor,sen,catalogue,galleryKeys,photoChoices,defaultPhoto,published,pairedArt,pairedURL,duplicatePhoto} from './shared.mjs?v=gallery9'
+import {renderJourney,renderGiftPanel,saveCertificate,shareCertificate} from './journey.mjs?v=gallery10'
+import {sponsorship,sponsorshipLink,sponsorshipAction,sponsorshipSubmit} from './sponsorship.mjs?v=gallery10'
+import {setupLocale} from './locale.mjs?v=gallery10'
+import {collection as art,seeds,predict,promptFor,sen,catalogue,galleryKeys,photoChoices,defaultPhoto,published,pairedArt,pairedURL,duplicatePhoto} from './shared.mjs?v=gallery10'
 const $=q=>document.querySelector(q), main=$('main'), modal=$('dialog')
 const uuid=()=>crypto.randomUUID().replaceAll('-',''), device=localStorage.nlDevice ||= uuid()
 const keys=galleryKeys, days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun']
@@ -156,13 +156,13 @@ function care(){
  const n=picked.length,amt=sen(n),set=n===7,qualify=n>=4||n===left(p)
  return '<section class="page work"><div class="stack"><div class="carePic">'+(hasPair(p)?compare(p):photo(p))+'</div><h3>'+esc(p.name)+'</h3><p>'+esc(p.note)+'</p><div class="row">'+btn('share:'+p.id,'Copy week link','text')+'<a href="#rescue" class="text">Other rescues</a></div>'+renderJourney(p,S,photo)+sponsorshipLink(p.id)+'</div><div class="stack">'+heading('Demo week · '+p.days.length+' of 7 covered',open(p)?'Sponsor '+esc(p.name)+'’s care':p.closed?'Home at last':'A full week of care')+
  '<div class="nights">'+days.map((d,i)=>btn('night:'+i,ico(p.days.includes(i)?'check':'moon')+d,picked.includes(i)?'picked':'','aria-pressed="'+picked.includes(i)+'" '+(!open(p)||p.days.includes(i)?'disabled':''))).join('')+'</div>'+
- (open(p)?'<small>✓ Covered by someone else · Dark green = yours · Tap open nights</small>'+
+ (open(p)?'<small>✓ Already covered · Dark green = your selection · Tap any open night</small><div class="total"><b>'+n+' night'+(n===1?'':'s')+' selected</b><span>'+picked.map(i=>days[i]).join(' · ')+'</span></div>'+
  btn('one','<b>One night <span>RM5</span></b><small>Care only. A last open night also unlocks one portrait.</small>','choice '+(n===1?'active':''))+
  (left(p)>4?btn('four','<b>Four nights <span>RM20</span></b><small>One digital portrait with a home print layout</small>','choice '+(n===4?'active':'')):'')+
  (left(p)>1?btn('all','<b>Finish the week <span>RM'+left(p)*5+'</span></b><small>'+(left(p)===7?'Full gallery set · '+portraits().length+' available paintings':'Includes one digital portrait')+'</small>','choice '+(n===left(p)?'active':'')):'')+
  (n&&qualify&&pairedURL(p.pic)?'<div class="row">'+photo(p,'avatar',true)+'<b>Includes '+esc(p.name)+'’s portrait</b></div>':'')+
  (n&&qualify?'<div class="row"><img class="mini" src="'+(source(choice)||img(choice))+'" alt=""><div><b>'+(set?'Gallery set':art[choice][0])+'</b><br>'+btn('backstudio','Change portrait','text')+'</div></div>':'')+
- (n?'<div class="stack paper"><div class="total"><span>'+n+' × RM5</span><strong>'+rm(amt.gross)+'</strong></div><div class="total"><span>Estimated card fee</span><span>−'+rm(amt.fees)+'</span></div><div class="total strong"><span>Net gift to care fund</span><span>'+rm(amt.net)+'</span></div><div class="total"><span>Separate sponsor match</span><span>+'+rm(Math.min(S.remaining,amt.gross))+'</span></div><div class="total strong"><span>Total toward care</span><strong>'+rm(amt.net+Math.min(S.remaining,amt.gross))+'</strong></div><small>Fee = RM1 + 3% of gift. The match is separate; it is not charged to you.</small></div>':'')+
+ (n?'<div class="stack paper"><div class="total"><span>'+n+' × RM5</span><strong>'+rm(amt.gross)+'</strong></div><div class="total"><span>Estimated card fee</span><span>−'+rm(amt.fees)+'</span></div><div class="total strong"><span>Net gift to care fund</span><span>'+rm(amt.net)+'</span></div><div class="total"><span>Separate sponsor match</span><span>+'+rm(Math.min(S.remaining,amt.gross))+'</span></div><div class="total strong"><span>Total toward care</span><strong>'+rm(amt.net+Math.min(S.remaining,amt.gross))+'</strong></div><small>You would pay '+rm(amt.gross)+' total. Fees come out of that amount; the sponsor match adds to care, not to your bill.</small></div>':'')+
  '<small>RM5 is a contribution toward care, not the full boarding cost. Demo only. Gifts stay in the shared care fund after adoption. Matching limit '+rm(S.totals.match+S.remaining)+'. <a href="#sponsor" class="text">View budget</a></small>'+btn('confirm',n?'Simulate '+rm(amt.gross)+' gift':'Select nights','pill',n?'':'disabled'):'<p>This campaign is closed. Choose a different animal to continue.</p><a href="#rescue" class="pill">Choose another rescue</a>')+'</div></section>'
 }
 function thanks(){
@@ -215,7 +215,7 @@ function profile(){
  <p>Five models learn from actual historical adoption labels: CatBoost handles categories; LightGBM and XGBoost learn nonlinear patterns; Extra Trees and logistic regression provide alternative signals. A fitted blend estimates the chance of no recorded adoption by day 30.</p><div class="paper"><b>2 KB. No inference API.</b><p>All 672 supported profiles are exported as a compact lookup. Every fourth hour, the spotlight rotates. This is not a diagnosis, medical urgency score or donation prediction.</p></div>
  <div class="paper stack"><b>Historical replay · 11,565 single-pet listings</b>
  ${[['Five-input ensemble',65.57],['Age and species',59.42],['Random selection',48.63]].map(([label,v])=>`<div><div class="total"><span>${label}</span><b>${v}%</b></div><div class="progress"><i style="width:${v}%"></i></div></div>`).join('')}
- <small>Share of featured pets without a recorded adoption by day 30. The replay featured 20% of listings, a quarter selected randomly. Five folds separated rescuers. ROC AUC 0.665 · Brier 0.229.</small></div></div></div></section>`
+ <small>Share of featured pets without a recorded adoption by day 30. The replay featured 20% of listings, a quarter selected randomly. Five folds separated rescuers. ROC AUC 0.665 · Brier 0.229.</small><a class="text" href="/research/">Explore the DINOv2 and structured benchmarks ↗</a></div></div></div></section>`
 }
 function fields(f){const a=new FormData(f);return ['species','age','sex','size','fur'].map(x=>Number(a.get(x)))}
 function score(){

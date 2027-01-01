@@ -1,4 +1,4 @@
-import {collection,galleryKeys,pairedArt,sen} from './shared.mjs?v=gallery9'
+import {collection,galleryKeys,pairedArt,sen} from './shared.mjs?v=gallery10'
 
 const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
 const rm=x=>'RM'+(Number(x||0)/100).toFixed(2)

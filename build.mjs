@@ -7,9 +7,12 @@ console.log('Verified all art assets and Kaggle export')
 
 const sw=file('web/sw.js','utf8'), html=file('web/index.html','utf8'), app=file('web/app.mjs','utf8')
 for (const [source,asset] of [[html,'app.mjs'],[html,'style.css'],[app,'shared.mjs']]){
- if(!source.includes(asset+'?v=gallery9')||!sw.includes(asset+'?v=gallery9'))throw Error('PWA version mismatch for '+asset)
+ if(!source.includes(asset+'?v=gallery10')||!sw.includes(asset+'?v=gallery10'))throw Error('PWA version mismatch for '+asset)
 }
 for(const [id,p] of Object.entries(published)){
  if(!/^[1-9][0-9]+$/.test(id)||Number(id)<16||![1,2].includes(p.species))throw Error('Invalid intake entry')
  for(const k of ['photo','portrait'])if(p[k]!=='/assets/intake'+id+k+'.webp'||file('web'+p[k]).length<1024)throw Error('Invalid intake image')
 }
+
+const {execFileSync}=await import('node:child_process')
+execFileSync(process.execPath,['research/render-evidence.mjs','--check'])
