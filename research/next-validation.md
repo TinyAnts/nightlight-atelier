@@ -18,3 +18,9 @@ Ask 3–5 consenting Malaysian rescuer/staff members to test with fictional prof
 
 ## Operating margin and verification
 At 20 RM20 gifts, estimated net RM368 plus RM100 separate match less RM25 hosting reserve = RM443 for care before portrait preparation. 10 portraits at RM5 each leave RM393; 10 at RM10 leave RM343. At RM15/hour, 10 minutes per portrait costs RM2.50 labor (assumption); add generation/tool expense separately. Track actual minutes and costs with a permissioned pilot. The duplicate-photo guard only compares approved catalogue IDs inside a demo week; operator-side SHA-256 and difference hashing screen previously published reference photos for review, not proof of fraud. The ledger consistency check detects arithmetic discrepancies, not forged payouts. Real shelter verification requires independent documentation, beneficiary and payment account checks, consent, refund/chargeback handling and review by authorized staff.
+
+## Expanded structured challenger
+```sh
+python research/structured_challenger.py --csv /path/to/official/train.csv
+```
+This experiment keeps the same historical label and held-out-rescuer folds, adding recorded breed, color, vaccination, deworming, sterilization, health-status fields, exact age, listing fee and media counts. CatBoost, LightGBM and XGBoost are evaluated individually and blended in nested validation. Location, names, descriptions and identity are excluded. Compare the richer model with the edge baseline; a deployment would require explicit new intake fields and a review of whether care/health variables unfairly suppress animals or proxy rescuer resources. Do not equate reported health status with clinical urgency. Results are pending.
