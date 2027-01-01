@@ -6,9 +6,9 @@ Kiko has three nights covered. The most beautiful thing you can give him isn’t
 
 Growing up in India, I saw how many dogs live on the streets or wait in shelters. Now, as I finish my veterinary degree after working in AI engineering, I keep coming back to one question: what if caring for an animal didn’t require taking it home?
 
-That’s why I built [Nightlight Atelier](https://pet.aivet.work/). In the demo, RM5 covers Thursday on Kiko’s calendar. RM20 takes him through Sunday. If you finish his week, you get a digital painting of him to keep. I like the idea that, months later, you might still have Kiko on your wall.
+That’s why I built [Nightlight Atelier](https://pet.aivet.work/). In the demo, RM5 covers Thursday on Kiko’s calendar. RM20 takes him through Sunday. If you finish his week, you get a digital painting of him to keep. Months later, Kiko could still be on your wall.
 
-Then I had to decide whose face you’d see first. There are eight pets in the demo and only one spot at the top of the page.
+Eight pets, one spotlight. Whose face should appear first?
 
 ![Kiko’s calendar on desktop and mobile with four nights selected](https://raw.githubusercontent.com/TinyAnts/nightlight-atelier/8f53562a47922a30c38e11a959b6656d43ea422f/submission/art/Screen-2.png)
 
@@ -59,7 +59,7 @@ To test who would get seen, I featured one in five pets from each held-out group
 
 With the blend, 65.57% of featured pets had no recorded adoption by day 30, up 6.15 percentage points from the age-and-species baseline. CatBoost alone came close. Across all test profiles, the model underestimated that 30-day rate for dogs by about half a percentage point and overestimated it for cats by about one point.
 
-I didn’t want a lower score to bury a pet. Every fourth hour, the app rotates the spotlight among open profiles. You can always browse every pet. I haven’t measured whether this leads to more gifts or adoptions.
+I didn’t want a lower score to bury a pet. Every fourth hour, the app rotates the spotlight among open profiles. You can always browse every pet. I haven’t measured donation or adoption uplift. A [text challenger](https://www.kaggle.com/code/nagarajan21/nightlight-atelier-text-challenger-benchmark) reached AUC 0.6685; I kept the portable model because the gain was small and text adds privacy and serving requirements.
 
 ## Where does the RM20 go?
 
@@ -71,7 +71,7 @@ No money moves in the demo. In a pilot, a processor would send net gifts to a ve
 
 ![The sponsor dashboard shows matched gifts and remaining budget](https://raw.githubusercontent.com/TinyAnts/nightlight-atelier/8f53562a47922a30c38e11a959b6656d43ea422f/submission/art/Screen-4.png)
 
-If two people pick Thursday at once, the server checks the calendar version and rejects double bookings. Retrying a gift can’t release a second match. Permissions and rate limits help, though they can’t identify unique donors. The source includes automated tests for simultaneous gifts, capped matching and rollover consent. The latest source also checks reused catalogue photos and reconciles ledger totals; neither establishes beneficiary identity or payout.
+If two people pick Thursday at once, the server checks the calendar version and rejects double bookings. Retrying a gift can’t release a second match. Permissions and rate limits help, though they can’t identify unique donors. The source includes automated tests for simultaneous gifts, capped matching and rollover consent. The 28 tests cover reused catalogue photos and ledger reconciliation too; neither verifies identity or payout.
 
 ## What would it cost to run for 1,000 people a month?
 
@@ -100,4 +100,4 @@ In my [five-minute supporter study](https://pet.aivet.work/study/index.html), vo
 
 [Working app](https://pet.aivet.work/) · [Reproducible notebook](https://www.kaggle.com/code/nagarajan21/nightlight-atelier-mobile-ensemble) · [Source and tests](https://github.com/TinyAnts/nightlight-atelier)
 
-[Updated walkthrough (2:53)](https://youtu.be/OV2GBYwnBGI) · [Original core walkthrough (2:36)](https://youtu.be/3Xf_bGlf7y0)
+[Updated walkthrough (2:53)](https://youtu.be/OV2GBYwnBGI)

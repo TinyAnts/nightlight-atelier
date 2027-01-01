@@ -1,5 +1,5 @@
 # Nightlight: challenger and shelter pilot
-The five-input historical ensemble is the shipped champion. The challenger is not yet a validated result. It adds word and character TF-IDF and an optional frozen DINOv2 visual representation. No donor labels exist in the adoption dataset. Do not claim donation prediction, medical urgency, or new AUC until the official data run completes.
+The five-input historical ensemble is the shipped champion. The text challenger completed successfully on Kaggle on 1 January 2027: AUC 0.668466 vs 0.664734; Brier 0.228666 vs 0.229215; featured share 65.7424% vs 65.5747%. See [aggregate results](2027-01-01-text-challenger.json) and [public notebook](https://www.kaggle.com/code/nagarajan21/nightlight-atelier-text-challenger-benchmark). The optional image challenger is still pending. It adds word and character TF-IDF and an optional frozen DINOv2 visual representation. No donor labels exist in the adoption dataset. Do not claim donation prediction, medical urgency, or new AUC until the official data run completes.
 
 ## Reproduce the challenger
 Use private, authorized starter inputs only; install research/requirements-kaggle.txt. Attach the adoption data and run:
