@@ -1,0 +1,17 @@
+{
+  "notebook": "https://www.kaggle.com/code/nagarajan21/nightlight-atelier-structured-challenger",
+  "run_status": "successful",
+  "records": 11565,
+  "rescuer_groups": 4305,
+  "positive": 5632,
+  "models": {
+    "age_species": {"auc": 0.6341093111956622, "brier": 0.23589382432623576, "log_loss": 0.6644179631752121, "featured_share": 0.594167756443925},
+    "edge_blend": {"auc": 0.6647343159839803, "brier": 0.22921539635852703, "log_loss": 0.650357115829111, "featured_share": 0.6557470738098278},
+    "expanded_catboost": {"auc": 0.6908767518061536, "brier": 0.22166961384089526, "log_loss": 0.6338778966545855, "featured_share": 0.7015594680851526},
+    "expanded_lightgbm": {"auc": 0.6898943685070408, "brier": 0.22247479936273082, "log_loss": 0.6360893021066312, "featured_share": 0.7004595604832088},
+    "expanded_xgboost": {"auc": 0.6910577951184056, "brier": 0.2217993685900334, "log_loss": 0.6343946535836475, "featured_share": 0.7042051280999272},
+    "expanded_blend": {"auc": 0.6933538085802828, "brier": 0.22095615900593038, "log_loss": 0.6323490609414416, "featured_share": 0.7049579557645876},
+    "combined_blend": {"auc": 0.6933948983344315, "brier": 0.22091563425608768, "log_loss": 0.6322599280327114, "featured_share": 0.7024578692967699}
+  },
+  "status": "research-only; no promotion or deployment"
+}

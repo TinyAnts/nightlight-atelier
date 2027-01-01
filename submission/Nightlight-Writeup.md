@@ -59,7 +59,7 @@ To test who would get seen, I featured one in five pets from each held-out group
 
 With the blend, 65.57% of featured pets had no recorded adoption by day 30, up 6.15 percentage points from the age-and-species baseline. CatBoost alone came close. Across all test profiles, the model underestimated that 30-day rate for dogs by about half a percentage point and overestimated it for cats by about one point.
 
-I didn’t want a lower score to bury a pet. Every fourth hour, the app rotates the spotlight among open profiles. You can always browse every pet. I haven’t measured donation or adoption uplift. A [text challenger](https://www.kaggle.com/code/nagarajan21/nightlight-atelier-text-challenger-benchmark) reached AUC 0.6685; I kept the portable model because the gain was small and text adds privacy and serving requirements.
+I didn’t want a lower score to bury a pet. Every fourth hour, the app rotates the spotlight among open profiles. You can always browse every pet. I haven’t measured donation or adoption uplift. A [text challenger](https://www.kaggle.com/code/nagarajan21/nightlight-atelier-text-challenger-benchmark) reached AUC 0.6685. An [expanded structured ensemble](https://www.kaggle.com/code/nagarajan21/nightlight-atelier-structured-challenger) using recorded breed, care and media fields reached AUC 0.6934 (Brier 0.2209; 70.25% featured). These research-only models need additional inputs, fairness and serving review; the portable champion remains deployed.
 
 ## Where does the RM20 go?
 
@@ -71,7 +71,7 @@ No money moves in the demo. In a pilot, a processor would send net gifts to a ve
 
 ![The sponsor dashboard shows matched gifts and remaining budget](https://raw.githubusercontent.com/TinyAnts/nightlight-atelier/8f53562a47922a30c38e11a959b6656d43ea422f/submission/art/Screen-4.png)
 
-If two people pick Thursday at once, the server checks the calendar version and rejects double bookings. Retrying a gift can’t release a second match. Permissions and rate limits help, though they can’t identify unique donors. The source includes automated tests for simultaneous gifts, capped matching and rollover consent. The 28 tests cover reused catalogue photos and ledger reconciliation too; neither verifies identity or payout.
+If two people pick Thursday at once, the server checks the calendar version and rejects double bookings. Retrying a gift can’t release a second match. Permissions and rate limits help, though they can’t identify unique donors. The source includes automated tests for simultaneous gifts, capped matching and rollover consent. The 30 tests also cover photo reuse, ledger reconciliation and anonymous pilot feedback; neither photo checks nor ledger arithmetic verify identity or payout.
 
 ## What would it cost to run for 1,000 people a month?
 
@@ -90,7 +90,7 @@ The table assumes the operator contributes their time and image tools. If ten po
 
 ## Would the portrait make a difference?
 
-In my [five-minute supporter study](https://pet.aivet.work/study/index.html), volunteers see the same fictional dog and price, randomly assigned with or without a portrait offer. On 1 January, 25 friends had completed it (12 care-only, 13 portrait). Mean hypothetical gifts were RM15.83 and RM16.92; confidence ratings were 3.17/5 and 4.77/5, respectively. All considered giving. Twenty-two preferred a print or frame. Only 15 completed the calendar alone and 18 understood fees, so I’d simplify those steps. [Interim results](https://pet.aivet.work/study/index.html#results) are exploratory: a small voluntary convenience sample, self-reported tasks, no verified payments or generalizable fundraising effect. Next: independent shelter task tests and measured preparation costs.
+In my [five-minute supporter study](https://pet.aivet.work/study/index.html), volunteers see the same fictional dog and price, randomly assigned with or without a portrait offer. On 1 January, 25 friends had completed it (12 care-only, 13 portrait). Mean hypothetical gifts were RM15.83 and RM16.92; confidence ratings were 3.17/5 and 4.77/5, respectively. All considered giving. Twenty-two preferred a print or frame. Only 15 completed the calendar alone and 18 understood fees, so I’d simplify those steps. [Interim results](https://pet.aivet.work/study/index.html#results) are exploratory: a small voluntary convenience sample, self-reported tasks, no verified payments or generalizable fundraising effect. A separate [shelter task pilot](https://pet.aivet.work/pilot/index.html) is open; independent responses and measured preparation costs are pending.
 
 ## How the app fits together
 
