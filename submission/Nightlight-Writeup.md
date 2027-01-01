@@ -1,34 +1,54 @@
 # Nightlight Atelier | Sponsor a night, keep a portrait
 
-Kiko has three nights covered and four left. Someone who cannot adopt him can still finish his week for RM20. His calendar fills, the supporter gets a digital painting and the rescue can see the gift and sponsor match separately.
+![Nightlight Atelier. Sponsor a night of care and keep a portrait.](https://raw.githubusercontent.com/TinyAnts/nightlight-atelier/8f53562a47922a30c38e11a959b6656d43ea422f/submission/art/Nightlight-Cover.png)
 
-I built [Nightlight Atelier](https://pet.aivet.work/) around a question that comes up before anyone gives money. With a screen full of animals and space to feature just one, who gets seen first?
+Kiko’s week is covered through Wednesday. Could you take Thursday?
+
+I’m from India, where so many dogs live on the streets or wait in shelters. I kept thinking about the gap between caring about a dog and being able to take one home. I wanted to make it possible to help with something as small as one night.
+
+That’s why I built [Nightlight Atelier](https://pet.aivet.work/). In the demo, RM5 covers Thursday on Kiko’s calendar. RM20 takes him through Sunday. If you finish his week, you get a digital painting of him to keep. I like the idea that, months later, you might still have Kiko on your wall.
+
+Then I had to decide whose face you’d see first. There are eight pets in the demo and only one spot at the top of the page.
+
+![Kiko’s calendar on desktop and mobile with four nights selected](https://raw.githubusercontent.com/TinyAnts/nightlight-atelier/8f53562a47922a30c38e11a959b6656d43ea422f/submission/art/Screen-2.png)
 
 ## Try the working demo
 
 1. Open [Kiko’s calendar](https://pet.aivet.work/#care/kiko). Drag the divider to compare his photograph with his portrait. In a fresh week, select Thursday through Sunday, simulate the gift and download *Candlelight*. If those nights are taken, start a new week in the rescue lab.
 2. Open the [sponsor dashboard](https://pet.aivet.work/#sponsor). Check the total, reduce the remaining budget and try a second gift. Only the unused match can be released.
-3. In [Add a pet](https://pet.aivet.work/#profile), use a male, medium-sized, short-haired dog. Change only the age from 2 to 36 months. The estimate changes from 38.3% to 68.1%. Against the eight initial profiles, the proposed rank moves from eighth to third before rotation. Add the profile, post a care note or mark it adopted.
+3. In [Add a pet](https://pet.aivet.work/#profile), use a male, medium-sized, short-haired dog. Change only the age from 2 to 36 months. The estimated chance of no recorded adoption by day 30 rises from 38.3% to 68.1%. The same dog moves from eighth to third in the initial ranking. Add the profile, post a care note or mark it adopted.
 
-Guests can try all three roles in their own week. A signed-in rescuer can share a supporter link and issue a separate, revocable key for a sponsor. The supporter can revisit their own receipts. These are demo credentials. They do not verify a rescue’s identity.
+![The rescue lab shows a photo and a painting for each animal](https://raw.githubusercontent.com/TinyAnts/nightlight-atelier/8f53562a47922a30c38e11a959b6656d43ea422f/submission/art/Screen-1.png)
 
-## What one night buys
+Guests can try all three roles in their own week. Rescuers can share a supporter link and revoke a sponsor’s access key. Supporters can revisit receipts. A demo login doesn’t verify a rescue’s identity.
 
-A night is an RM5 contribution unit toward a pooled care fund. An actual night of boarding may cost more. Several people can share one animal’s week. A gift covering four or more nights, or finishing the week, unlocks a portrait. A single seven-night gift unlocks the available set. Adoption closes future gifts. Prior contributions stay with the care fund.
+I added a care timeline with operator-written updates and downloadable, personalised keepsakes. Supporters can set a monthly pledge, confirm each simulated cycle and choose whether to transfer it after adoption. A shared, anonymous ledger shows each gift, fees and match. Common screens support English and Bahasa Melayu.
 
-The operator prepares a painting once per rescue, checks the markings against an approved reference, then publishes the pair through the project repository. Staff select it in the rescue form. The gallery also offers twelve digital examples and frame previews. Supporters can import personal artwork prepared in an external editor. Personal files remain in browser memory. The application generates no paid image requests during checkout.
+## What does a night cover?
 
-All pictured animals are fictional AI examples. The examples were checked visually for recognizable markings, framing and legibility. Independent owner ratings, willingness to pay and printing costs remain unmeasured.
+RM5 is a share of a pooled care fund. Boarding may cost more. Cover four nights or finish the week to unlock a portrait. All seven in one gift unlock the full set. Adoption closes the calendar. Earlier gifts stay in the fund.
 
-## A model for the first place on the page
+![The supporter’s receipt and downloadable digital portrait](https://raw.githubusercontent.com/TinyAnts/nightlight-atelier/8f53562a47922a30c38e11a959b6656d43ea422f/submission/art/Screen-3.png)
 
-I used the official PetFinder.my adoption training data. Of 14,993 listings, the analysis retained 11,565 supported single-animal records from 4,305 rescuers. In 5,632 cases, AdoptionSpeed was 3 or 4, meaning no adoption recorded within 30 days. A missing later outcome cannot establish how long an animal ultimately waited.
+Before publishing a photo and portrait together through the repository, the operator checks details like the markings around the eyes. Rescue staff select the pair in the form. There’s no image generation bill at checkout.
 
-That label answers a limited question about visibility. It gives no evidence about medical urgency or a visitor’s likelihood of donating. I excluded identifiers, photos and free text from inference. The inputs are species, age band, sex, expected adult size and coat length.
+The pets are fictional. I checked each AI-generated pair by eye. You can preview frames or try your own artwork locally. I haven’t tested print costs, willingness to pay or whether owners recognize their pets in the paintings.
 
-Five outer folds held out entire rescuers. Within each training split, three grouped folds supplied predictions to fit nonnegative blend weights summing to one. The candidates were logistic regression, Extra Trees, CatBoost, LightGBM and XGBoost. Extra Trees received essentially zero weight in the final refit.
+## Who gets seen first?
 
-I replayed a policy featuring one fifth of each held-out fold, reserving a quarter of those slots for random exploration. The table averages 100 draws per fold. The final column asks what share of featured pets had no recorded adoption by day 30.
+During my clinical training as a veterinary student in Wrocław, I’ve learned to ask what’s missing from a history. Is Kiko eating? Has his breathing changed since yesterday? His age, size and coat length tell me none of that. So I kept medical urgency out of the ranking.
+
+I’ve also worked as an AI engineer at the Veterinary Information Network. For Nightlight, the first thing I looked for was an outcome I could actually check. Could I give more space on the page to pets who might still be waiting a month later?
+
+India is where the idea started for me. To test it, I used PetFinder.my’s Malaysian adoption records. Of 14,993 listings, I kept 11,565 single-pet records from 4,305 rescuers that fit the app’s inputs. In 5,632 cases, there was no recorded adoption within 30 days (AdoptionSpeed 3 or 4). Those labels can’t tell me how long each pet ultimately waited or whether anyone would donate.
+
+The model uses species, age band, sex, expected adult size and coat length. I left out identifiers, photos and free text.
+
+I wanted to know how the model would do for a rescue it had never seen. I split the data into five folds, keeping each rescuer’s listings in one fold. Within each training split, I used three grouped folds to blend logistic regression, Extra Trees, CatBoost, LightGBM and XGBoost. The weights were nonnegative and summed to one. Extra Trees ended up with almost no weight.
+
+![Validation and spotlight rankings for two ages of the same dog](https://raw.githubusercontent.com/TinyAnts/nightlight-atelier/8f53562a47922a30c38e11a959b6656d43ea422f/submission/art/03-Spotlight-Model.png)
+
+To test who would get seen, I featured one in five pets from each held-out group. I kept a quarter of those spots open to pets chosen at random. The table averages 100 draws per fold. The final column asks what share of featured pets had no recorded adoption by day 30.
 
 | Method | ROC AUC | Brier score | Featured share |
 |---|---:|---:|---:|
@@ -37,21 +57,25 @@ I replayed a policy featuring one fifth of each held-out fold, reserving a quart
 | CatBoost | 0.665 | 0.229 | 64.65% |
 | Blend | 0.665 | 0.229 | 65.57% |
 
-The blend gained 6.15 percentage points over age and species. Its advantage over CatBoost was small. Roughly one in three featured pets still had a recorded adoption within 30 days. Group averages also hide individual errors. The model underestimated the dog rate by about half a percentage point and overestimated the cat rate by about one point.
+With the blend, 65.57% of featured pets had no recorded adoption by day 30, up 6.15 percentage points from the age-and-species baseline. CatBoost alone came close. Across all test profiles, the model underestimated that 30-day rate for dogs by about half a percentage point and overestimated it for cats by about one point.
 
-The online app adapts the replay to a single spotlight. Every fourth hour it rotates among open profiles. All remain selectable. This design limits repeated exposure to the same animals. Its effect on donations or adoptions has yet to be tested.
+I didn’t want a lower score to bury a pet. Every fourth hour, the app rotates the spotlight among open profiles. You can always browse every pet. I haven’t measured whether this leads to more gifts or adoptions.
 
-## Following RM20 through the system
+## Where does the RM20 go?
 
-With an illustrative fee of RM1 plus 3%, a supporter’s RM20 leaves RM18.40. A separate sponsor matches up to the gross gift or remaining limit, whichever is smaller. With RM20 available, the ledger credits RM38.40 toward care. Starting example nights contribute nothing to these totals.
+With an example fee of RM1 plus 3%, RM18.40 of your RM20 goes toward care. A sponsor matches your gift up to their remaining budget. If they have RM20 left, that brings the total to RM38.40. The three prefilled nights don’t count toward it.
 
-The calendar, conflict checks, caps and receipts work. Payment processing, sponsor settlement and disbursement are simulated. No funds move. In a pilot, a verified shelter would receive net gifts through a payment processor. Only settled gifts would qualify for matching. A sponsor would pay the reconciled amount separately to that shelter. Refunds, chargebacks and beneficiary verification would need to be handled before launch.
+![RM20 becomes RM18.40 after fees, then RM38.40 with a full match](https://raw.githubusercontent.com/TinyAnts/nightlight-atelier/8f53562a47922a30c38e11a959b6656d43ea422f/submission/art/02-Gift-Flow.png)
 
-The server checks role permissions and request rates, rejects occupied nights and uses a revision check to prevent simultaneous updates overwriting one another. Retrying the same gift event cannot release a second match. These safeguards cannot establish a unique human donor.
+No money moves in the demo. You can book nights and check receipts and budget limits. I simulated payments, sponsor transfers and payouts. In a pilot, a payment processor would send net gifts to a verified shelter. A sponsor would match settled gifts and pay the shelter separately. I’d need to address beneficiary checks, refunds and chargebacks before launch.
 
-## Monthly economics for 1,000 active users
+![The sponsor dashboard shows matched gifts and remaining budget](https://raw.githubusercontent.com/TinyAnts/nightlight-atelier/8f53562a47922a30c38e11a959b6656d43ea422f/submission/art/Screen-4.png)
 
-I ran a sequential local test of the application handler with 1,000 synthetic guest identities across four weeks. It processed 1,024 requests, returned about 2 MB of JSON and recorded 80 nights. This tests the accounting. The assumed 2% participation rate is a scenario, with no measured conversion data.
+If two people pick Thursday at once, the server checks the calendar version and rejects double bookings. Retrying a gift can’t release a second match. Permissions and rate limits help, though they can’t identify unique donors. The 25 automated tests include simultaneous gifts, matching limits and explicit rollover consent.
+
+## What would it cost to run for 1,000 people a month?
+
+I simulated four weeks of activity with 1,000 guest accounts, sending requests one at a time locally. The app handled 1,024 requests, returned about 2 MB of JSON and recorded 80 nights. I used this to check the arithmetic. The 2% participation rate below is an assumption.
 
 | Monthly scenario | Gross gifts | After fees | Separate match | After RM25 hosting reserve |
 |---|---:|---:|---:|---:|
@@ -60,8 +84,20 @@ I ran a sequential local test of the application handler with 1,000 synthetic gu
 | Twenty RM20 gifts | RM400 | RM368 | RM0 | RM343 |
 | Same gifts with four RM25 caps | RM400 | RM368 | RM100 | RM443 |
 
-The browser scores all 672 supported combinations from a 2,017-byte model export. Inference has zero marginal API cost. I estimate US$0 incremental hosting within [Workers](https://developers.cloudflare.com/workers/platform/pricing/) and [D1](https://developers.cloudflare.com/d1/platform/pricing/) free allowances. The paid Workers plan starts at US$5 per month. RM25 is a planning reserve. Production CPU time, database usage and shared account limits still need monitoring.
+A 2,017-byte model covers 672 input combinations in the browser with no inference API bill. I estimate US$0 extra hosting within the [Workers](https://developers.cloudflare.com/workers/platform/pricing/) and [D1](https://developers.cloudflare.com/d1/platform/pricing/) free allowances. I’d monitor CPU time, database use and shared limits. I budgeted RM25 as a reserve. Paid Workers plans start at US$5 monthly.
 
-The operator supplies existing image tools and time in kind. If ten new portraits cost RM5 each including review, deduct another RM50, bringing the matched example to RM393. This sensitivity case is illustrative. The next pilot should measure preparation time, retries and net funds per visitor against a care-only page.
+The table assumes the operator contributes their time and image tools. If ten portraits cost RM5 each including review, the matched example drops from RM443 to RM393.
+
+## Would the portrait make a difference?
+
+I’ve opened a [five-minute supporter study](https://pet.aivet.work/study/index.html) for volunteers. The same fictional dog and prices are shown to randomly assigned groups, with or without a portrait offer. I’ll compare hypothetical gift choices and self-reported task completion. [Live results](https://pet.aivet.work/study/index.html#results) are reported in aggregate. At launch there were no participants, so I can’t claim a fundraising benefit. In a later pilot I’d also measure actual settled gifts and preparation time. If the portraits leave less money for care, I’d change the offer.
+
+## How the app fits together
+
+![The three roles share a calendar through a Cloudflare Worker and D1](https://raw.githubusercontent.com/TinyAnts/nightlight-atelier/8f53562a47922a30c38e11a959b6656d43ea422f/submission/art/01-App-Structure.png)
+
+[Portrait workflow](https://raw.githubusercontent.com/TinyAnts/nightlight-atelier/8f53562a47922a30c38e11a959b6656d43ea422f/submission/art/04-Portrait-Workflow.png) · [All four flowcharts (PDF)](https://github.com/TinyAnts/nightlight-atelier/blob/main/submission/art/Nightlight-Flowcharts.pdf)
 
 [Working app](https://pet.aivet.work/) · [Reproducible notebook](https://www.kaggle.com/code/nagarajan21/nightlight-atelier-mobile-ensemble) · [Source and tests](https://github.com/TinyAnts/nightlight-atelier)
+
+[Original core walkthrough (2:36)](https://youtu.be/3Xf_bGlf7y0)
