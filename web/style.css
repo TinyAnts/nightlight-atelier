@@ -166,3 +166,8 @@ main[tabindex="-1"]:focus,.section[tabindex="-1"]:focus{outline:none}
 @media(max-width:740px){#prediction{padding:12px 14px}#prediction .metric{font-size:2rem}#prediction small{font-size:.77rem}.editSummary .avatar{width:46px;height:46px}}
 .faceOptions label .pairedBadge{position:absolute;top:4px;left:4px;border-radius:50%;width:23px;height:23px;display:grid;place-items:center;background:var(--paper);font-size:.77rem;pointer-events:none}
 .faceOptions+small{display:block;margin-top:12px}
+
+/* Locale stays in the navbar on narrow screens. */
+.locale{margin:0;flex:0 0 auto;align-self:center}
+.locale select{font:inherit;font-size:.75rem;line-height:1.2;padding:.4rem .3rem;border:1px solid currentColor;border-radius:4px;background:transparent;color:inherit;width:auto;min-width:0}
+@media(max-width:600px){.locale select{padding:.35rem .2rem}.bar{gap:.4rem}.bar .brand{font-size:clamp(.83rem,3.8vw,1.15rem)}}

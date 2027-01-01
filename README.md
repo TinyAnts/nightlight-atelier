@@ -78,3 +78,15 @@ npm run dev
 Choose cat or dog. Check the portrait crop in the Add a pet form. The script strips metadata, exports two WebPs, adds a species-specific catalog ID and refreshes the app cache version. The short edges must reach 480 pixels for the source and 1,000 for the portrait. Review the changes, then commit the two exported assets and updated application files. Deploy your reviewed copy separately. The files are public on the site and persist in repository history. Archiving a listing does not retract the images. Pick the new pair in the rescue lab and publish the fictional profile. A qualifying simulated gift includes the operator artwork. The separate personal portrait studio stays local.
 
 The optional adapter in `studio/portrait.mjs` is an isolated example covered by a mock test. The live checkout makes no paid generation requests.
+
+## Nightlight v2 preview
+
+This iteration adds a bilingual English/Bahasa Melayu interface for core navigation, rescue calendars and common actions. Artwork names and rescue-authored notes stay in their original language; some explanatory passages remain in English pending native-speaker review.
+
+- A rescue journey shows the current calendar, saved operator notes with their approved photos, and the supporter's own contribution history. No synthetic milestones are inserted automatically.
+- Each simulated receipt can become a local 1920 × 1320 PNG keepsake with an optional dedication. No dedication is submitted to the server. Existing portrait downloads and home-print layouts remain available.
+- Monthly pledges are manual simulations in the current shared week. Each cycle needs confirmation and available nights; a full calendar pauses further cycles. The donor can opt into transfer after adoption or removal, and must explicitly confirm a replacement animal. No scheduled billing, actual money or automatic resets.
+- The room's ledger lists anonymous simulated gifts, fees and matching amounts. Sharing the public ledger link exposes the demo room, not access keys or private donor records.
+- The optional [supporter study](web/study/index.html) assigns consenting adults to care-only or portrait-offer scenarios and records one anonymous response per browser. The [study protocol](research/user-study.md) explains analysis and limitations. No responses or test outcomes are seeded in production.
+
+Run `npm test`, `npm run build` and `node submission/source/check.mjs`. User-study results must come from voluntarily submitted real responses. Do not describe a hypothetical pledge as a settled gift.
