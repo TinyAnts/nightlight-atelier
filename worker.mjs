@@ -1,4 +1,4 @@
-import {seeds,valid,collection,sen,photoChoices,defaultPhoto} from './web/shared.mjs'
+import {seeds,valid,collection,sen,photoChoices,defaultPhoto,duplicatePhoto} from './web/shared.mjs'
 import {studyAPI} from './study.mjs'
 const ddl=[
 'CREATE TABLE IF NOT EXISTS member (id TEXT PRIMARY KEY, credential TEXT UNIQUE NOT NULL, joined INTEGER NOT NULL)',
@@ -79,6 +79,7 @@ export function edit(state,a,admin,visitor){
    check(s.pets.length<20&&valid(a.fields),'Enter a valid pet profile. Each week can have up to 20 animals.')
    const pic=a.pic===undefined?defaultPhoto(a.fields[0],s.pets):a.pic
    check(photoChoices(a.fields[0]).includes(pic),'Choose a photo for this species.')
+   check(!duplicatePhoto(s.pets,pic),'This photo already belongs to an active rescue in this week.',409)
    const note=clean(a.note,170)
    s.pets.push({id:id(),fields:a.fields,name:clean(a.name,30),note,pic,days:[],closed:false,updates:[{when:Date.now(),note,closed:false,pic}]})
  }else{
@@ -86,12 +87,14 @@ export function edit(state,a,admin,visitor){
    check(p,'Choose another animal.',404)
    if(a.op==='archive'||a.op==='restore'){
      check(admin,'Owner access required.',403)
+     if(a.op==='restore'&&!p.closed)check(!duplicatePhoto(s.pets,p.pic,p.id),'This photo is assigned to another active rescue.',409)
      p.archived=a.op==='archive'
    }else if(a.op==='update'){
      check(admin,'Owner access required.',403)
      check(!p.archived&&typeof a.closed==='boolean','Check this profile and its adoption status.')
      const note=clean(a.note,170),pic=a.pic===undefined?p.pic:a.pic
      check(pic===p.pic||photoChoices(p.fields[0]).includes(pic),'Choose a photo for this species.')
+     if(!a.closed)check(!duplicatePhoto(s.pets,pic,p.id),'This photo already belongs to another active rescue.',409)
      if(p.note!==note||p.closed!==a.closed||p.pic!==pic){
        const previous=p.updates??[{when:null,note:p.note,closed:p.closed,pic:p.pic}]
        p.updates=[...previous,{when:Date.now(),note,closed:a.closed,pic}].slice(-12)

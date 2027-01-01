@@ -1,0 +1,20 @@
+# Nightlight: challenger and shelter pilot
+The five-input historical ensemble is the shipped champion. The challenger is not yet a validated result. It adds word and character TF-IDF and an optional frozen DINOv2 visual representation. No donor labels exist in the adoption dataset. Do not claim donation prediction, medical urgency, or new AUC until the official data run completes.
+
+## Reproduce the challenger
+Use private, authorized starter inputs only; install research/requirements-kaggle.txt. Attach the adoption data and run:
+```sh
+python research/multimodal.py --csv /path/to/official/train.csv
+```
+For the optional image experiment, install torch, transformers and Pillow in a separate environment, attach the official images and a pinned local DINOv2 model snapshot (e.g. facebook/dinov2-base), and run:
+```sh
+python research/extract_visual.py --csv /path/to/train.csv --images /path/to/train_images --model /path/to/local/dinov2-base --out /private/visual.npz
+python research/multimodal.py --csv /path/to/train.csv --visual /private/visual.npz
+```
+Do not distribute the NPZ, photos, descriptions, IDs or individual predictions. The script outputs only aggregate metrics. All transformations and blend weights are fitted in inner grouped folds; the outer held-out rescuers measure the same five-input cohort and policy. Report missing-image coverage and compare AUC, Brier and spotlight enrichment. Treat gains as exploratory until evaluated on independent data. Text may contain shortcuts correlated with rescue practice, location or adoption status; audit these before deploying. Photos may also encode identity or background, and missingness is informative. The candidate requires new input modalities and a separate inference/cost/consent pathway; the lightweight browser champion remains unchanged.
+
+## Independent shelter pilot
+Ask 3–5 consenting Malaysian rescuer/staff members to test with fictional profiles, not live donor details. Tasks: add a profile, archive a duplicate, explain the no-adoption label, book nights, interpret fees and match, retrieve portrait, reconcile the ledger. Record time, success without assistance, errors, and anonymized comments; never invent answers. Ask about real operational capacity, photo consent, payout beneficiary checks, and cost per prepared painting. Do not edit the existing randomized survey while collecting responses; version a new task test.
+
+## Operating margin and verification
+At 20 RM20 gifts, estimated net RM368 plus RM100 separate match less RM25 hosting reserve = RM443 for care before portrait preparation. 10 portraits at RM5 each leave RM393; 10 at RM10 leave RM343. At RM15/hour, 10 minutes per portrait costs RM2.50 labor (assumption); add generation/tool expense separately. Track actual minutes and costs with a permissioned pilot. The duplicate-photo guard only compares approved catalogue IDs inside a demo week; operator-side SHA-256 and difference hashing screen previously published reference photos for review, not proof of fraud. The ledger consistency check detects arithmetic discrepancies, not forged payouts. Real shelter verification requires independent documentation, beneficiary and payment account checks, consent, refund/chargeback handling and review by authorized staff.

@@ -1,4 +1,4 @@
-import {collection,galleryKeys,pairedArt,sen} from './shared.mjs?v=gallery8'
+import {collection,galleryKeys,pairedArt,sen} from './shared.mjs?v=gallery9'
 
 const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
 const rm=x=>'RM'+(Number(x||0)/100).toFixed(2)
@@ -40,6 +40,18 @@ function planCard(s,plan){
  '<p class="fine">'+(active(original)?'This demo week does not have enough open nights for this pledge. Leave it paused or stop it.':'This pet is unavailable. '+(plan.rollover?'No alternative has enough open nights.':'Rollover is disabled, so the pledge stays paused.'))+'</p>')+
  button('plan-cancel:'+plan.id,'Stop monthly plan','text'):'<small>Past simulated gifts remain in the care ledger.</small>')+'</article>'
 }
+// A consistency check, not an independently authenticated payout audit.
+export function reconcileLedger(l){
+ const sums={gross:0,fees:0,net:0,match:0,nights:0}
+ if(!Array.isArray(l?.entries))return false
+ for(const [i,e] of l.entries.entries()){
+  if(e.number!==i+1||!Number.isInteger(e.nights)||e.nights<1||e.nights>7)return false
+  const expected=sen(e.nights)
+  if(e.gross!==expected.gross||e.fees!==expected.fees||e.net!==expected.net||!Number.isInteger(e.match)||e.match<0||e.match>e.gross)return false
+  for(const key of Object.keys(sums))sums[key]+=e[key]
+ }
+ return Object.keys(sums).every(k=>sums[k]===l[k])&&l.care===sums.net+sums.match&&Number.isInteger(l.remaining)&&l.remaining>=0
+}
 export function renderPublicLedger(s){
  const l=s.ledger||{gross:0,fees:0,net:0,match:0,care:0,nights:0,remaining:s.remaining||0,entries:[]}
  const card=(label,x,format=rm)=>'<div class="total"><span>'+label+'</span><b>'+format(x)+'</b></div>'
@@ -48,7 +60,7 @@ export function renderPublicLedger(s){
  '<small>'+e.nights+' night'+(e.nights===1?'':'s')+' · '+(e.kind==='monthly'?'Monthly demo':'Single gift')+'</small>'+
  card('Gift',e.gross)+card('Estimated fee',e.fees,x=>'−'+rm(x))+card('Net care',e.net)+card('Separate match',e.match,x=>'+'+rm(x))+'</article>'
  return '<section id="public-ledger" class="stack"><div class="between"><div><div class="kicker">Open care fund</div><h2>Where every ringgit goes</h2></div>'+button('plan-share','Copy public ledger link')+'</div>'+
- '<div class="paper stack">'+card('Simulated gifts',l.gross)+card('Estimated fees',l.fees)+card('Net gifts',l.net)+card('Separate matching',l.match)+card('Total allocated to care',l.care)+card('Nights sponsored',l.nights,String)+card('Remaining match budget',l.remaining)+'</div><small>Only this shared simulation is shown. Prefilled nights are excluded. Entries contain no donor accounts, receipt keys or personal details. Nothing has been charged or transferred.</small>'+
+ '<div class="paper stack">'+card('Simulated gifts',l.gross)+card('Estimated fees',l.fees)+card('Net gifts',l.net)+card('Separate matching',l.match)+card('Total allocated to care',l.care)+card('Nights sponsored',l.nights,String)+card('Remaining match budget',l.remaining)+'</div><div class="paper"><b>'+(reconcileLedger(l)?'Ledger totals reconcile':'Ledger totals need review')+'</b><small> Checks each gift, fee and match against the totals. This is not proof of a real transfer or verified shelter identity.</small></div><small>Only this shared simulation is shown. Prefilled nights are excluded. Entries contain no donor accounts, receipt keys or personal details. Nothing has been charged or transferred.</small>'+
  (items.length?'<div class="stack">'+items.slice(0,12).map(entry).join('')+'</div>'+(items.length>12?'<details><summary>Earlier simulated gifts ('+(items.length-12)+')</summary><div class="stack">'+items.slice(12).map(entry).join('')+'</div></details>':''):'<div class="paper"><p>No simulated gifts yet. A receipt appears once someone confirms a gift.</p></div>')+'</section>'
 }
 export function sponsorship(s){

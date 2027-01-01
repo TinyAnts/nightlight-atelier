@@ -3,8 +3,9 @@ import {readFileSync,writeFileSync,existsSync,mkdtempSync,rmSync,copyFileSync} f
 import {execFileSync} from 'node:child_process'
 import {resolve,join} from 'node:path'
 import {tmpdir} from 'node:os'
+import {fingerprint,audit} from './photo-audit.mjs'
 import {published} from '../web/shared.mjs'
-const [kind,photo,art,confirmation]=process.argv.slice(2)
+const [kind,photo,art,confirmation,override]=process.argv.slice(2)
 if(!['cat','dog'].includes(kind)||!photo||!art||confirmation!=='--approved-public')throw Error('Usage: node studio/publish.mjs cat|dog photo.jpg portrait.png --approved-public')
 const id=Math.max(15,...Object.keys(published).map(Number))+1
 const data={species:kind==='dog'?1:2}
@@ -21,7 +22,9 @@ try{
   data[key]='/assets/intake'+id+key+'.webp'
   if(existsSync('web'+data[key]))throw Error('Existing file at '+data[key])
  }
- const files=['web/shared.mjs','web/app.mjs','web/index.html','web/sw.js','build.mjs']
+ const matches=audit(fingerprint(join(scratch,'photo.webp')),Object.entries(published).map(([id,p])=>({id,...fingerprint('web'+p.photo)})))
+ if(matches.length&&override!=='--reviewed-similarity')throw Error('Possible reused reference: '+JSON.stringify(matches)+'. Inspect before publishing. Only append --reviewed-similarity after manual review.')
+ const files=['web/shared.mjs','web/app.mjs','web/index.html','web/sw.js','build.mjs','web/journey.mjs','web/sponsorship.mjs']
  const next=files.map(f=>readFileSync(f,'utf8').replace(/gallery(\d+)/g,(_,n)=>'gallery'+(Number(n)+1)).replace(/atelier-(\d+)/g,(_,n)=>'atelier-'+(Number(n)+1)))
  if(!next[0].includes('export const published = {}')&&!/export const published = \{.+\}/.test(next[0]))throw Error('Missing operator catalog')
  next[0]=next[0].replace(/export const published = \{.*\}/,'export const published = '+JSON.stringify({...published,[id]:data}))

@@ -1,10 +1,10 @@
-# Nightlight Atelier | Sponsor a night, keep a portrait
+# Nightlight Atelier | Until they find home, let them find you
 
 ![Nightlight Atelier. Sponsor a night of care and keep a portrait.](https://raw.githubusercontent.com/TinyAnts/nightlight-atelier/8f53562a47922a30c38e11a959b6656d43ea422f/submission/art/Nightlight-Cover.png)
 
-Kiko’s week is covered through Wednesday. Could you take Thursday?
+Kiko has three nights covered. The most beautiful thing you can give him isn’t a painting. It’s Thursday.
 
-I’m from India, where so many dogs live on the streets or wait in shelters. I kept thinking about the gap between caring about a dog and being able to take one home. I wanted to make it possible to help with something as small as one night.
+Growing up in India, I saw how many dogs live on the streets or wait in shelters. Now, as I finish my veterinary degree after working in AI engineering, I keep coming back to one question: what if caring for an animal didn’t require taking it home?
 
 That’s why I built [Nightlight Atelier](https://pet.aivet.work/). In the demo, RM5 covers Thursday on Kiko’s calendar. RM20 takes him through Sunday. If you finish his week, you get a digital painting of him to keep. I like the idea that, months later, you might still have Kiko on your wall.
 
@@ -22,7 +22,7 @@ Then I had to decide whose face you’d see first. There are eight pets in the d
 
 Guests can try all three roles in their own week. Rescuers can share a supporter link and revoke a sponsor’s access key. Supporters can revisit receipts. A demo login doesn’t verify a rescue’s identity.
 
-I added a care timeline with operator-written updates and downloadable, personalised keepsakes. Supporters can set a monthly pledge, confirm each simulated cycle and choose whether to transfer it after adoption. A shared, anonymous ledger shows each gift, fees and match. Common screens support English and Bahasa Melayu.
+Operator-written care updates, downloadable keepsakes, manual monthly pledges and consented rollover connect supporters to the same animal over time. An anonymous ledger shows every gift, fee and match. Common screens support English and Bahasa Melayu.
 
 ## What does a night cover?
 
@@ -32,19 +32,19 @@ RM5 is a share of a pooled care fund. Boarding may cost more. Cover four nights 
 
 Before publishing a photo and portrait together through the repository, the operator checks details like the markings around the eyes. Rescue staff select the pair in the form. There’s no image generation bill at checkout.
 
-The pets are fictional. I checked each AI-generated pair by eye. You can preview frames or try your own artwork locally. I haven’t tested print costs, willingness to pay or whether owners recognize their pets in the paintings.
+The pets are fictional. I checked each AI-generated pair by eye. You can preview frames or try your own artwork locally. Print costs and owner recognition remain untested; the survey tests stated intent, not purchases.
 
 ## Who gets seen first?
 
 During my clinical training as a veterinary student in Wrocław, I’ve learned to ask what’s missing from a history. Is Kiko eating? Has his breathing changed since yesterday? His age, size and coat length tell me none of that. So I kept medical urgency out of the ranking.
 
-I’ve also worked as an AI engineer at the Veterinary Information Network. For Nightlight, the first thing I looked for was an outcome I could actually check. Could I give more space on the page to pets who might still be waiting a month later?
+As a former AI engineer at the Veterinary Information Network, I wanted an outcome I could actually check: could I give more visibility to pets who might still be waiting a month later?
 
 India is where the idea started for me. To test it, I used PetFinder.my’s Malaysian adoption records. Of 14,993 listings, I kept 11,565 single-pet records from 4,305 rescuers that fit the app’s inputs. In 5,632 cases, there was no recorded adoption within 30 days (AdoptionSpeed 3 or 4). Those labels can’t tell me how long each pet ultimately waited or whether anyone would donate.
 
 The model uses species, age band, sex, expected adult size and coat length. I left out identifiers, photos and free text.
 
-I wanted to know how the model would do for a rescue it had never seen. I split the data into five folds, keeping each rescuer’s listings in one fold. Within each training split, I used three grouped folds to blend logistic regression, Extra Trees, CatBoost, LightGBM and XGBoost. The weights were nonnegative and summed to one. Extra Trees ended up with almost no weight.
+I compared five complementary methods: CatBoost learns categorical interactions, LightGBM uses efficient leaf-wise boosting, XGBoost adds regularized boosting, Extra Trees tests randomized tree ensembles, and logistic regression supplies a simpler probability model. Five outer folds hold out entire rescuers; three inner grouped folds fit nonnegative blend weights. Extra Trees received almost no weight. This avoids treating a familiar rescuer as an unseen one.
 
 ![Validation and spotlight rankings for two ages of the same dog](https://raw.githubusercontent.com/TinyAnts/nightlight-atelier/8f53562a47922a30c38e11a959b6656d43ea422f/submission/art/03-Spotlight-Model.png)
 
@@ -67,15 +67,15 @@ With an example fee of RM1 plus 3%, RM18.40 of your RM20 goes toward care. A spo
 
 ![RM20 becomes RM18.40 after fees, then RM38.40 with a full match](https://raw.githubusercontent.com/TinyAnts/nightlight-atelier/8f53562a47922a30c38e11a959b6656d43ea422f/submission/art/02-Gift-Flow.png)
 
-No money moves in the demo. You can book nights and check receipts and budget limits. I simulated payments, sponsor transfers and payouts. In a pilot, a payment processor would send net gifts to a verified shelter. A sponsor would match settled gifts and pay the shelter separately. I’d need to address beneficiary checks, refunds and chargebacks before launch.
+No money moves in the demo. In a pilot, a processor would send net gifts to a verified shelter; a sponsor matches settled gifts separately. Beneficiary checks, refunds and chargebacks still need implementation.
 
 ![The sponsor dashboard shows matched gifts and remaining budget](https://raw.githubusercontent.com/TinyAnts/nightlight-atelier/8f53562a47922a30c38e11a959b6656d43ea422f/submission/art/Screen-4.png)
 
-If two people pick Thursday at once, the server checks the calendar version and rejects double bookings. Retrying a gift can’t release a second match. Permissions and rate limits help, though they can’t identify unique donors. The 25 automated tests include simultaneous gifts, matching limits and explicit rollover consent.
+If two people pick Thursday at once, the server checks the calendar version and rejects double bookings. Retrying a gift can’t release a second match. Permissions and rate limits help, though they can’t identify unique donors. The source includes automated tests for simultaneous gifts, capped matching and rollover consent. The latest source also checks reused catalogue photos and reconciles ledger totals; neither establishes beneficiary identity or payout.
 
 ## What would it cost to run for 1,000 people a month?
 
-I simulated four weeks of activity with 1,000 guest accounts, sending requests one at a time locally. The app handled 1,024 requests, returned about 2 MB of JSON and recorded 80 nights. I used this to check the arithmetic. The 2% participation rate below is an assumption.
+My local sequential simulation of 1,000 guests generated 1,024 requests, about 2 MB of JSON and 80 covered nights. This checks accounting rather than load capacity. The 2% gift rate is assumed.
 
 | Monthly scenario | Gross gifts | After fees | Separate match | After RM25 hosting reserve |
 |---|---:|---:|---:|---:|
@@ -84,13 +84,13 @@ I simulated four weeks of activity with 1,000 guest accounts, sending requests o
 | Twenty RM20 gifts | RM400 | RM368 | RM0 | RM343 |
 | Same gifts with four RM25 caps | RM400 | RM368 | RM100 | RM443 |
 
-A 2,017-byte model covers 672 input combinations in the browser with no inference API bill. I estimate US$0 extra hosting within the [Workers](https://developers.cloudflare.com/workers/platform/pricing/) and [D1](https://developers.cloudflare.com/d1/platform/pricing/) free allowances. I’d monitor CPU time, database use and shared limits. I budgeted RM25 as a reserve. Paid Workers plans start at US$5 monthly.
+I compiled the fitted ensemble into a 2,017-byte table covering all 672 supported inputs. The phone looks up a probability instantly; no model server, API key or user data upload is needed for prediction. I estimate US$0 extra hosting within the [Workers](https://developers.cloudflare.com/workers/platform/pricing/) and [D1](https://developers.cloudflare.com/d1/platform/pricing/) free allowances. I’d monitor CPU time, database use and shared limits. I budgeted RM25 as a reserve. Paid Workers plans start at US$5 monthly.
 
 The table assumes the operator contributes their time and image tools. If ten portraits cost RM5 each including review, the matched example drops from RM443 to RM393.
 
 ## Would the portrait make a difference?
 
-In my [five-minute supporter study](https://pet.aivet.work/study/index.html), volunteers see the same fictional dog and price, randomly assigned with or without a portrait offer. On 1 January, 25 friends had completed it (12 care-only, 13 portrait). Mean hypothetical gifts were RM15.83 and RM16.92; confidence ratings were 3.17/5 and 4.77/5, respectively. All considered giving. Twenty-two preferred a print or frame. Only 15 completed the calendar alone and 18 understood fees, so I’d simplify those steps. [Interim results](https://pet.aivet.work/study/index.html#results) are exploratory: a small voluntary convenience sample, self-reported tasks, no verified payments or generalizable fundraising effect. I’d next test settled gifts and preparation costs.
+In my [five-minute supporter study](https://pet.aivet.work/study/index.html), volunteers see the same fictional dog and price, randomly assigned with or without a portrait offer. On 1 January, 25 friends had completed it (12 care-only, 13 portrait). Mean hypothetical gifts were RM15.83 and RM16.92; confidence ratings were 3.17/5 and 4.77/5, respectively. All considered giving. Twenty-two preferred a print or frame. Only 15 completed the calendar alone and 18 understood fees, so I’d simplify those steps. [Interim results](https://pet.aivet.work/study/index.html#results) are exploratory: a small voluntary convenience sample, self-reported tasks, no verified payments or generalizable fundraising effect. Next: independent shelter task tests and measured preparation costs.
 
 ## How the app fits together
 

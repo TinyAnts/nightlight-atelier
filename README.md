@@ -1,6 +1,6 @@
 # Nightlight Atelier
 
-**Sponsor a night of rescue care. Keep a portrait.** A working fundraising demo for [PetFinder.my AI Fur Good](https://www.kaggle.com/competitions/petfinder-ai-fur-good/overview), built by Raj.
+**Until they find home, let them find you.** Sponsor a night of care. Keep a portrait. A working fundraising demo for [PetFinder.my AI Fur Good](https://www.kaggle.com/competitions/petfinder-ai-fur-good/overview), built by Raj.
 
 [Open the app](https://pet.aivet.work/) · [Read the writeup](submission/Nightlight-Writeup.md) · [Run the Kaggle notebook](https://www.kaggle.com/code/nagarajan21/nightlight-atelier-mobile-ensemble) · [View the four flowcharts](submission/art/Nightlight-Flowcharts.pdf)
 
@@ -90,3 +90,10 @@ This iteration adds a bilingual English/Bahasa Melayu interface for core navigat
 - The optional [supporter study](web/study/index.html) assigns consenting adults to care-only or portrait-offer scenarios and records one anonymous response per browser. The [study protocol](research/user-study.md) explains analysis and limitations. No responses or test outcomes are seeded in production.
 
 Run `npm test`, `npm run build` and `node submission/source/check.mjs`. User-study results must come from voluntarily submitted real responses. Do not describe a hypothetical pledge as a settled gift.
+
+## Research and trust improvements
+The current browser champion uses CatBoost, LightGBM, XGBoost, Extra Trees and logistic regression, blended using inner rescuer-grouped predictions. The compact lookup has zero per-request inference expense. It forecasts the historical no-recorded-adoption-by-day-30 label only.
+
+The new source adds an active-listing catalogue-photo guard, a local SHA-256/dHash review of previously published intake photos, ledger arithmetic reconciliation, explicit fee/match totals, and direct access to eligible paired rescue artwork. The fingerprint review is heuristic and does not authenticate a shelter. The ledger checks consistency, not settlement. No real money is processed.
+
+[Challenger benchmark and independent shelter pilot protocol](research/next-validation.md) includes reproducible local evaluation of text and optional frozen DINOv2 image features on the official adoption labels. No benchmark improvement is assumed; the browser model remains unchanged until actual validation and serving-cost review.

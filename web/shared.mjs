@@ -58,10 +58,11 @@ export function promptFor(key){
 }
 export const sen=n=>({gross:n*500,fees:100+n*15,net:n*485-100})
 
+export const duplicatePhoto=(pets,pic,except=null)=>pets.some(p=>!p.archived&&!p.closed&&p.id!==except&&p.pic===pic)
 export const photoChoices=species=>[...Object.keys(published).map(Number).filter(i=>published[i].species===species).reverse(),...(species===1?[8,9,10,11]:[12,13,14,15])]
 export function defaultPhoto(species,pets){
  const ids=photoChoices(species)
- return ids.find(id=>!pets.some(p=>!p.archived&&p.pic===id))??ids[0]
+ return ids.find(id=>!duplicatePhoto(pets,id))??ids[0]
 }
 
 // Additional pre-approved pairs are published from the private operator workspace.

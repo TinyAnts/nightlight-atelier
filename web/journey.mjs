@@ -1,6 +1,6 @@
 // A rescue's journey is based on the saved demo week and its operator's updates.
 // A certificate is a keepsake generated on this device, not a financial receipt.
-import {published,pairedURL} from './shared.mjs?v=gallery8'
+import {published,pairedURL} from './shared.mjs?v=gallery9'
 
 const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[x])
 const money=v=>'RM'+(Math.max(0,Number(v)||0)/100).toFixed(2)

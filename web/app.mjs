@@ -1,7 +1,7 @@
-import {renderJourney,renderGiftPanel,saveCertificate,shareCertificate} from './journey.mjs?v=gallery8'
-import {sponsorship,sponsorshipLink,sponsorshipAction,sponsorshipSubmit} from './sponsorship.mjs?v=gallery8'
-import {setupLocale} from './locale.mjs?v=gallery8'
-import {collection as art,seeds,predict,promptFor,sen,catalogue,galleryKeys,photoChoices,defaultPhoto,published,pairedArt,pairedURL} from './shared.mjs?v=gallery8'
+import {renderJourney,renderGiftPanel,saveCertificate,shareCertificate} from './journey.mjs?v=gallery9'
+import {sponsorship,sponsorshipLink,sponsorshipAction,sponsorshipSubmit} from './sponsorship.mjs?v=gallery9'
+import {setupLocale} from './locale.mjs?v=gallery9'
+import {collection as art,seeds,predict,promptFor,sen,catalogue,galleryKeys,photoChoices,defaultPhoto,published,pairedArt,pairedURL,duplicatePhoto} from './shared.mjs?v=gallery9'
 const $=q=>document.querySelector(q), main=$('main'), modal=$('dialog')
 const uuid=()=>crypto.randomUUID().replaceAll('-',''), device=localStorage.nlDevice ||= uuid()
 const keys=galleryKeys, days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun']
@@ -68,9 +68,9 @@ const pinned=k=>btn('pin:'+k,ico('heart'),'pin '+(saved.has(k)?'loved':''),'aria
 function heroArt(){
  return `<img class="heroart" alt="A chestnut spaniel, a silver cat and a ginger kitten on a velvet settee" src="${img('house')}" fetchpriority="high">
  <div class="lead"><div class="kicker">Portraits for rescue care</div>
- <h1>Give them a night.<br><i>Keep their story.</i></h1>
- <p>Help a rescue dog or cat while they wait for a home. Choose a digital portrait and contribute from RM5.</p>
- <div class="actions"><a class="light" href="#gallery">${ico('brush')}Explore portraits</a><a class="text" href="#rescue">Meet the rescues</a></div></div>
+ <h1>Until they find home,<br><i>let them find you.</i></h1>
+ <p>One night of care from RM5. A portrait to remember the rescue you helped.</p>
+ <div class="actions"><a class="light" href="#rescue">${ico('moon')}Sponsor a night</a><a class="text" href="#gallery">Explore portraits</a></div></div>
  <button class="plate" aria-label="View The Velvet Room" data-do="salon">${ico('frame')} <i>The Velvet Room</i></button>`
 }
 function selection(){
@@ -156,13 +156,13 @@ function care(){
  const n=picked.length,amt=sen(n),set=n===7,qualify=n>=4||n===left(p)
  return '<section class="page work"><div class="stack"><div class="carePic">'+(hasPair(p)?compare(p):photo(p))+'</div><h3>'+esc(p.name)+'</h3><p>'+esc(p.note)+'</p><div class="row">'+btn('share:'+p.id,'Copy week link','text')+'<a href="#rescue" class="text">Other rescues</a></div>'+renderJourney(p,S,photo)+sponsorshipLink(p.id)+'</div><div class="stack">'+heading('Demo week · '+p.days.length+' of 7 covered',open(p)?'Sponsor '+esc(p.name)+'’s care':p.closed?'Home at last':'A full week of care')+
  '<div class="nights">'+days.map((d,i)=>btn('night:'+i,ico(p.days.includes(i)?'check':'moon')+d,picked.includes(i)?'picked':'','aria-pressed="'+picked.includes(i)+'" '+(!open(p)||p.days.includes(i)?'disabled':''))).join('')+'</div>'+
- (open(p)?'<small>✓ Already covered · Dark green is your selection</small>'+
+ (open(p)?'<small>✓ Covered by someone else · Dark green = yours · Tap open nights</small>'+
  btn('one','<b>One night <span>RM5</span></b><small>Care only. A last open night also unlocks one portrait.</small>','choice '+(n===1?'active':''))+
  (left(p)>4?btn('four','<b>Four nights <span>RM20</span></b><small>One digital portrait with a home print layout</small>','choice '+(n===4?'active':'')):'')+
  (left(p)>1?btn('all','<b>Finish the week <span>RM'+left(p)*5+'</span></b><small>'+(left(p)===7?'Full gallery set · '+portraits().length+' available paintings':'Includes one digital portrait')+'</small>','choice '+(n===left(p)?'active':'')):'')+
- (n&&qualify&&published[p.pic]?'<div class="row">'+photo(p,'avatar',true)+'<b>Includes '+esc(p.name)+'’s portrait</b></div>':'')+
+ (n&&qualify&&pairedURL(p.pic)?'<div class="row">'+photo(p,'avatar',true)+'<b>Includes '+esc(p.name)+'’s portrait</b></div>':'')+
  (n&&qualify?'<div class="row"><img class="mini" src="'+(source(choice)||img(choice))+'" alt=""><div><b>'+(set?'Gallery set':art[choice][0])+'</b><br>'+btn('backstudio','Change portrait','text')+'</div></div>':'')+
- (n?'<div class="stack paper"><div class="total"><span>'+n+' × RM5</span><strong>'+rm(amt.gross)+'</strong></div><div class="total"><span>Estimated card fee</span><span>−'+rm(amt.fees)+'</span></div><div class="total strong"><span>Rescue receives</span><span>'+rm(amt.net)+'</span></div><div class="total"><span>Separate sponsor match</span><span>+'+rm(Math.min(S.remaining,amt.gross))+'</span></div></div>':'')+
+ (n?'<div class="stack paper"><div class="total"><span>'+n+' × RM5</span><strong>'+rm(amt.gross)+'</strong></div><div class="total"><span>Estimated card fee</span><span>−'+rm(amt.fees)+'</span></div><div class="total strong"><span>Net gift to care fund</span><span>'+rm(amt.net)+'</span></div><div class="total"><span>Separate sponsor match</span><span>+'+rm(Math.min(S.remaining,amt.gross))+'</span></div><div class="total strong"><span>Total toward care</span><strong>'+rm(amt.net+Math.min(S.remaining,amt.gross))+'</strong></div><small>Fee = RM1 + 3% of gift. The match is separate; it is not charged to you.</small></div>':'')+
  '<small>RM5 is a contribution toward care, not the full boarding cost. Demo only. Gifts stay in the shared care fund after adoption. Matching limit '+rm(S.totals.match+S.remaining)+'. <a href="#sponsor" class="text">View budget</a></small>'+btn('confirm',n?'Simulate '+rm(amt.gross)+' gift':'Select nights','pill',n?'':'disabled'):'<p>This campaign is closed. Choose a different animal to continue.</p><a href="#rescue" class="pill">Choose another rescue</a>')+'</div></section>'
 }
 function thanks(){
@@ -172,7 +172,7 @@ function thanks(){
  const p=find(r.pet),unlock=r.days.length>=4||r.finish
  const ks=r.days.length===7&&portraits().length?portraits():[r.style]
  return '<section class="page work"><div class="painting">'+(unlock&&source(r.style)?'<img alt="Selected artwork" src="'+source(r.style)+'">':photo(p||0))+'</div><div class="stack">'+heading('Simulated receipt · No charge',esc(r.name)+' has '+r.days.length+' more night'+(r.days.length===1?'':'s')+' covered.')+'<div class="row">'+avatar(p||0)+'<p>'+r.days.map(i=>days[i]).join(' · ')+'</p></div><div class="paper"><div class="total"><span>Gift</span><b>'+rm(r.gross)+'</b></div><div class="total"><span>Fee estimate</span><span>'+rm(r.fees)+'</span></div><div class="total"><span>Net care fund</span><b>'+rm(r.net)+'</b></div><div class="total"><span>Separate sponsor match</span><b>'+rm(r.match)+'</b></div></div>'+
- (unlock&&published[p?.pic]?'<a class="outline" href="'+pairedURL(p.pic)+'" download="Rescue-portrait.webp">'+ico('down')+'Save '+esc(r.name)+'’s portrait</a>':'')+
+ (unlock&&pairedURL(p?.pic)?'<a class="outline" href="'+pairedURL(p.pic)+'" download="Rescue-portrait.webp">'+ico('down')+'Save '+esc(r.name)+'’s portrait</a>':'')+
  (unlock?'<h3>Your artwork</h3>'+ks.map(k=>source(k)?'<div class="row reward"><img class="avatar" alt="" src="'+source(k)+'"><a class="outline small" href="'+source(k)+'" download="Nightlight-'+k+'.'+(pt==='own'?portraitSet[k].ext:'webp')+'">'+ico('down')+art[k][0]+'</a>'+btn('print:'+k,'Print & frame','text')+'</div>':'<p>Imported art stays on the original device. <a class="text" href="#studio">Reimport your copy</a> to print.</p>').join(''):'<p>Thank you for trying a care-only gift.</p>')+
  '<p class="fine">Simulation reference '+r.id.slice(0,8)+' · Local images are never saved to your online history.</p>'+btn('download','Save demo receipt','outline')+'<a class="text" href="#sponsor">See the matching fund</a>'+(p&&!p.archived?btn('share:'+r.pet,'Share the care calendar'):'')+'<a class="text" href="#history">My receipts</a><a href="#rescue" class="text">Meet another rescue</a>'+renderGiftPanel(r,p,photo)+sponsorshipLink(r.pet)+'</div></section>'
 }
@@ -198,21 +198,21 @@ function lab(){
 }
 function options(type){
  const selected=defaultPhoto(type,S.pets)
- return photoChoices(type).map(i=>`<label><input type="radio" name="pic" value="${i}" ${i===selected?'checked':''} required>${photo(i)}${pairedURL(i)?'<span class="pairedBadge" title="Portrait included">'+ico('frame')+'</span>':''}</label>`).join('')
+ return photoChoices(type).map(i=>`<label><input type="radio" name="pic" value="${i}" ${i===selected&&!duplicatePhoto(S.pets,i)?'checked':''} ${duplicatePhoto(S.pets,i)?'disabled':''} required>${photo(i)}${duplicatePhoto(S.pets,i)?'<span class="pairedBadge">In use</span>':pairedURL(i)?'<span class="pairedBadge" title="Portrait included">'+ico('frame')+'</span>':''}</label>`).join('')
 }
 function profile(){
  return `<section class="page"><div class="between"><div>${heading('Rescue lab · Demo',S.admin?'Add a pet':'Try a profile')}</div><a class="text" href="#lab">Back to week</a></div>
  <div class="work"><form id="profile" class="stack paper">
  <div class="selects"><label>Name<input name="name" maxlength="30" value="Luna" required></label>${opts('species','Species',['Dog','Cat'])}</div>
- <fieldset><legend>Choose a demo photo</legend><div class="faceOptions">${options(1)}</div><small>${ico('frame')} Includes a prepared portrait</small></fieldset>
+ <fieldset><legend>Choose a demo photo</legend><div class="faceOptions">${options(1)}</div><small>${ico('frame')} Prepared portrait · Photos already in active use are unavailable.</small></fieldset>
  <div class="selects"><label>Age in months<input type="number" min="0" max="360" name="age" value="16" required></label>
  ${opts('sex','Sex',['Male','Female'])}${opts('size','Adult size',['Small','Medium','Large','Extra large'])}${opts('fur','Coat length',['Short','Medium','Long'])}</div>
  <div id="prediction" class="paper" aria-live="polite"></div>
  <label>Care update<textarea maxlength="170" required name="note">Settling into a foster home and learning the morning routine.</textarea></label>
- <small>Shared by link. Use fictional information only.</small>
+ <small>Shared by link. Use fictional information only. A demo login does not verify shelter identity.</small>
  ${S.admin?'<button class="pill">Add to this week</button>':'<small>Only the rescuer can publish to this week.</small>'}</form>
- <div class="stack"><h3>How the spotlight works</h3>
- <p>Pets with longer predicted waits get more visibility. Every fourth hour, the spotlight rotates. The model estimates adoption history, never medical need or donations.</p>
+ <div class="stack"><h3>AI that gives waiting pets a turn</h3>
+ <p>Five models learn from actual historical adoption labels: CatBoost handles categories; LightGBM and XGBoost learn nonlinear patterns; Extra Trees and logistic regression provide alternative signals. A fitted blend estimates the chance of no recorded adoption by day 30.</p><div class="paper"><b>2 KB. No inference API.</b><p>All 672 supported profiles are exported as a compact lookup. Every fourth hour, the spotlight rotates. This is not a diagnosis, medical urgency score or donation prediction.</p></div>
  <div class="paper stack"><b>Historical replay · 11,565 single-pet listings</b>
  ${[['Five-input ensemble',65.57],['Age and species',59.42],['Random selection',48.63]].map(([label,v])=>`<div><div class="total"><span>${label}</span><b>${v}%</b></div><div class="progress"><i style="width:${v}%"></i></div></div>`).join('')}
  <small>Share of featured pets without a recorded adoption by day 30. The replay featured 20% of listings, a quarter selected randomly. Five folds separated rescuers. ROC AUC 0.665 · Brier 0.229.</small></div></div></div></section>`
@@ -224,7 +224,7 @@ function score(){
  const v=fields(f)
  if(!model||!f.elements.age.validity.valid){$('#prediction').textContent='Enter an age from 0 to 360 months.';return}
  const p=predict(model,v),order=ranked().filter(open).filter(x=>predict(model,x.fields)>p).length+1
- const index=Number(f.elements.pic.value)
+ const index=Number(f.elements.pic.value);if(!f.elements.pic.value){$('#prediction').textContent='All demo photos for this species are in use. Choose another species or archive an unused listing.';return}
  $('#prediction').innerHTML=(pairedURL(index)?photo(index,'avatar',true):avatar(index))+'<div class="metric">'+(p*100).toFixed(1)+'%</div><p>Estimated chance of no recorded adoption by day 30.</p><small>Spotlight rank '+order+' before rotation · Historical estimate</small>'
 }
 function accountPage(){
@@ -284,7 +284,7 @@ function editPet(id){
  dialog('Update '+esc(p.name),`<form class="stack" id="update" data-id="${p.id}">
  <div class="row editSummary">${avatar(p)}${hasPair(p)?photo(p,'avatar',true):''}<div>${status(p)}${strip(p)}</div></div>
  <label>Care update<textarea name="note" required maxlength="170">${esc(p.note)}</textarea></label>
- <details><summary>Update approved photo (optional)</summary><small>Use a new approved photo of this same animal only. These demo photos show fictional animals.</small><fieldset><legend>Approved photo</legend><div class="faceOptions">${[...new Set([p.pic,...photoChoices(p.fields[0])])].map(i=>`<label><input type="radio" name="pic" value="${i}" ${i===p.pic?'checked':''}>${photo(i)}</label>`).join('')}</div></fieldset></details>
+ <details><summary>Update approved photo (optional)</summary><small>Use a new approved photo of this same animal only. These demo photos show fictional animals.</small><fieldset><legend>Approved photo</legend><div class="faceOptions">${[...new Set([p.pic,...photoChoices(p.fields[0])])].map(i=>`<label><input type="radio" name="pic" value="${i}" ${i===p.pic?'checked':''} ${duplicatePhoto(S.pets,i,p.id)?'disabled':''}>${photo(i)}</label>`).join('')}</div></fieldset></details>
  <label><input type="checkbox" name="closed" ${p.closed?'checked':''}> Adopted · Close sponsorship</label>
  <button class="pill">Save update</button>${btn('remove:'+p.id,'Remove from week','text')}</form>`)
 }
