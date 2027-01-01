@@ -1,5 +1,6 @@
 import {seeds,valid,collection,sen,photoChoices,defaultPhoto,duplicatePhoto} from './web/shared.mjs'
 import {studyAPI} from './study.mjs'
+import {pilotAPI} from './pilot.mjs'
 const ddl=[
 'CREATE TABLE IF NOT EXISTS member (id TEXT PRIMARY KEY, credential TEXT UNIQUE NOT NULL, joined INTEGER NOT NULL)',
 'CREATE TABLE IF NOT EXISTS login (token TEXT PRIMARY KEY, owner TEXT NOT NULL, expiry INTEGER NOT NULL)',
@@ -213,6 +214,7 @@ async function api(req,db){
    receipts:state.receipts.filter(r=>r.visitor===actor).map(({visitor,...r})=>r)})
 }
 export default {async fetch(req,env){
+ if(new URL(req.url).pathname==='/api/pilot')return pilotAPI(req,env.DB)
  if(new URL(req.url).pathname==='/api/study')return studyAPI(req,env.DB)
  if(new URL(req.url).pathname!=='/api/studio')return env.ASSETS.fetch(req)
  try{return await api(req,env.DB)}catch(e){if(e instanceof Problem)return json({error:e.message},e.status); console.error(e.name,e.message);return json({error:'Studio temporarily unavailable. Please try again.'},503)}
